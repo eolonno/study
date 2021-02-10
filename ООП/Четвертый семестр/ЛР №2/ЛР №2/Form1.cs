@@ -15,6 +15,7 @@ namespace ЛР__2
     public partial class Form1 : Form
     {
         private List<Account> Accounts = new List<Account>();
+        private List<Operation> Operations = new List<Operation>();
         public Form1()
         {
             InitializeComponent();
@@ -22,24 +23,10 @@ namespace ЛР__2
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            //AccountGenerator();
+            AccountGenerator();
         }
 
-        private void button1_Click(object sender, EventArgs e)
-        {
-            if (!ValidateChildren(ValidationConstraints.Enabled))
-                return;
-            Accounts.Add(new Account(new Owner(FIOField.Text, PassporField.Text, BirthDateField.Value),
-                AccountTypeField.Text,
-                Convert.ToDouble(BalanceField.Text.Length > 0 ? BalanceField.Text : "0"),
-                Account.Toggle(SMSPanel),
-                Account.Toggle(BankingPanel)));
-
-            DataGridRowAdd(dataGridView1);
-            ClearFields();
-        }
-
-        private void DataGridRowAdd(DataGridView dgv)
+        private void DataGridRowAdd(DataGridView dgv, DateTime? Date = null)
         {
             int Index = dataGridView1.Rows.Add();
             dgv.Rows[Index].Cells["FIO"].Value = Accounts[Index].owner.FIO;
@@ -49,6 +36,8 @@ namespace ЛР__2
             dgv.Rows[Index].Cells["Balance"].Value = Accounts[Index].Balance;
             dgv.Rows[Index].Cells["SMS"].Value = Accounts[Index].SMSNotifications ? "+" : "-";
             dgv.Rows[Index].Cells["Banking"].Value = Accounts[Index].InternetBanking ? "+" : "-";
+
+            Operations.Add(new Operation("Создание счета", null, Date != null ? Convert.ToDateTime(Date) : DateTime.Now));
         }
         private void ClearFields()
         {
@@ -105,7 +94,17 @@ namespace ЛР__2
             foreach (DataGridViewRow row in dgv.Rows)
                 row.Dispose();
             foreach (var acc in Accounts)
+            {
+                Random rand = new Random();
                 DataGridRowAdd(dgv);
+                DateTime start = new DateTime(2010, 1, 1);
+                int range = (DateTime.Now - start).Days;
+                DateTime RandDate = start.AddDays(rand.Next(range));
+
+                Operations.Add(new Operation("Создание счета", null, RandDate));
+
+                HistoryAdd(HistoryGridView);
+            }
         }
         private void AccountGenerator()
         {
@@ -191,6 +190,60 @@ namespace ЛР__2
         private void Form1_FormClosing(object sender, FormClosingEventArgs e)
         {
             Environment.Exit(0);
+        }
+
+        private void AddButton_Click(object sender, EventArgs e)
+        {
+            if (!ValidateChildren(ValidationConstraints.Enabled))
+                return;
+            Accounts.Add(new Account(new Owner(FIOField.Text, PassporField.Text, BirthDateField.Value),
+                AccountTypeField.Text,
+                Convert.ToDouble(BalanceField.Text.Length > 0 ? BalanceField.Text : "0"),
+                Account.Toggle(SMSPanel),
+                Account.Toggle(BankingPanel)));
+
+            DataGridRowAdd(dataGridView1);
+            ClearFields();
+        }
+
+        private void Transaction_Click(object sender, EventArgs e)
+        {
+            if (!ValidateChildren(ValidationConstraints.Enabled))
+                return;
+            Operations.Add(new Operation(OperationType.Text, Convert.ToDouble(Total.Text), DateTime.Now));
+
+            HistoryAdd(HistoryGridView);
+        }
+        private void HistoryAdd(DataGridView dgv)
+        {
+            int Index = HistoryGridView.Rows.Add();
+            dgv.Rows[Index].Cells["DateGridView"].Value = Operations[Index].Date;
+            dgv.Rows[Index].Cells["OperationTypeGridView"].Value = Operations[Index].OperationType;
+            dgv.Rows[Index].Cells["TotalGridView"].Value = Operations[Index].Total != null ? Operations[Index].Total.ToString() : "-";
+        }
+
+        private void Total_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (e.KeyChar != '.' && e.KeyChar != (char)Keys.Back)
+                e.Handled = !Char.IsDigit(e.KeyChar);
+        }
+
+        private void Total_Validating(object sender, CancelEventArgs e)
+        {
+            int points = 0;
+            foreach (var ch in Total.Text)
+                if (ch == '.')
+                    points++;
+            if (points > 1)
+            {
+                e.Cancel = true;
+                errorProvider3.SetError(Total, "Введены некорректные данные!");
+            }
+        }
+
+        private void Total_Validated(object sender, EventArgs e)
+        {
+            errorProvider3.Clear();
         }
     }
 }
