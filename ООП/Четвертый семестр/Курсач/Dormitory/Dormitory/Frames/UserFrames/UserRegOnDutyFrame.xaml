@@ -4,7 +4,6 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
-             xmlns:local="clr-namespace:Dormitory.Frames"
              mc:Ignorable="d" 
              TextElement.Foreground="{DynamicResource MaterialDesignBody}"
              TextElement.FontWeight="Regular"
@@ -26,30 +25,23 @@
     </UserControl.Resources>
     <Grid>
         <DataGrid Grid.Row="1" x:Name="DutiesDataGrid" AutoGenerateColumns="False" Margin="20 0 20 20"
-                  IsReadOnly="True">
+                  IsReadOnly="True"
+                  CanUserSortColumns="False">
             <DataGrid.Columns>
-                <DataGridTextColumn Binding="{Binding Path=TimeOfDuty, StringFormat={}{0:yy.MM.dd HH:mm}}">
+                <DataGridTextColumn Binding="{Binding Path=TimeOfDuty, StringFormat={}{0:MM.dd.yyyy HH:mm}}"
+                                    Width="140"
+                                    IsReadOnly="True">
                     <DataGridTextColumn.Header>
                         <TextBlock Text="Дата и время"/>
                     </DataGridTextColumn.Header>
                 </DataGridTextColumn>
                 <DataGridTextColumn Binding="{Binding Path=Orderly}"
                                     materialDesign:HintAssist.Hint="Записаться"
-                                    Width="200">
+                                    Width="400">
                     <DataGridTextColumn.Header>
-                        <TextBlock Text="Дежурный" />
+                        <TextBlock Text="Дежурный"/>
                     </DataGridTextColumn.Header>
                 </DataGridTextColumn>
-                <DataGridTemplateColumn IsReadOnly="True">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
-                            <Button Cursor="Hand" Content="Записаться"
-                                    Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
-                                    PreviewMouseDown="SignUpToDuty"
-                                    BorderThickness="0" Margin="0" Padding="0"/>
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
             </DataGrid.Columns>
         </DataGrid>
     </Grid>
