@@ -19,7 +19,7 @@ public class MainTankScript : MonoBehaviour
     {
         while (true)
         {
-            float ScaleIndex = 3;                                                   //Масштаб бомбы
+            const float ScaleIndex = 3;                                                   //Масштаб бомбы
             float RadiusX = gameObject.GetComponent<Renderer>().bounds.size.x;      //Максимальный радиус спавна бомбы по иксу
             float RadiusZ = gameObject.GetComponent<Renderer>().bounds.size.z;      //Максимальный радиус спавна бомбы по зэт
             var rend = gameObject.transform.position;
@@ -30,7 +30,7 @@ public class MainTankScript : MonoBehaviour
             float ObjectX = Random.Range(minX, maxX);                               //Икс координата спавна бомбы
             float ObjectZ = Random.Range(minZ, maxZ);                               //Зэт координата спавна бомбы
             float ObjectY = 40f;                                                    //Высота спавна бомбы
-            float TimeToSpawn = 3f;                                                 //Задержка спавна бомбы
+            const float TimeToSpawn = 3f;                                                 //Задержка спавна бомбы
 
             var Object = GameObject.CreatePrimitive(PrimitiveType.Sphere);
             Object.transform.position = new Vector3(ObjectX, ObjectY, ObjectZ);

@@ -6,9 +6,11 @@ public class Moving : MonoBehaviour
     Transform TankBarrel; 			//объектная переменная для управления стволом
     float TankMoveSpeed = 0.2f;     //для регулирования скорости движения танка
     float TowerRotateSpeed = 1f; 	//для регулирования скорости вращения башни
-    float min = 260f;			    //минимальный угол поворота ствола
-    float max = 300f;               //максимальный угол поворота ствола
+    float MinTowerRotation = -40f;	//минимальный угол поворота ствола
+    float MaxTowerRotation = 40f;   //максимальный угол поворота ствола
     float TankRotateSpeed = 0.3f;   //Скорость поворота танка
+    float MinBarrelRotation = -20f; //Минимальный угол поворота дула
+    float MaxBarrelRotation = 20f;  //Максимальный угол поворота дула
 
     // Start is called before the first frame update
     void Start()
@@ -20,6 +22,14 @@ public class Moving : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        float TowerAngle = Tower.localEulerAngles.y;
+        if (TowerAngle > 180)
+            TowerAngle = -(360 - TowerAngle);
+        float BarrelAngle = TankBarrel.eulerAngles.x;
+        if (BarrelAngle > 180)
+            BarrelAngle = -(360 - BarrelAngle);
+        
+
         float x = Input.GetAxis("Horizontal") * TankRotateSpeed;
         float z = Input.GetAxis("Vertical") * TankMoveSpeed;
         if (x != 0)
@@ -28,11 +38,29 @@ public class Moving : MonoBehaviour
             transform.Translate(0, 0, z);
         
         float h = Input.GetAxis("Mouse X");
-        if (h != 0)
+        if (h != 0 && TowerAngle > MinTowerRotation && TowerAngle < MaxTowerRotation)
+        {
             Tower.Rotate(0f, h * TowerRotateSpeed, 0f);
+            TowerAngle = Tower.localEulerAngles.y;
+            if (TowerAngle > 180)
+                TowerAngle = -(360 - TowerAngle);
+            if (TowerAngle > MaxTowerRotation)
+                Tower.localEulerAngles = new Vector3(.0f, MaxTowerRotation - 0.01f, .0f);
+            else if(TowerAngle < MinTowerRotation)
+                Tower.localEulerAngles = new Vector3(.0f, MinTowerRotation + 0.01f, .0f);
+        }
 
         float v = Input.GetAxis("Mouse Y");
-        if (v != 0)
-            TankBarrel.transform.Rotate(v * TowerRotateSpeed, 0f, 0f);
+        if (v != 0 && BarrelAngle > MinBarrelRotation && BarrelAngle < MaxBarrelRotation)
+        { 
+            TankBarrel.Rotate(v * TowerRotateSpeed, 0f, 0f);
+            BarrelAngle = TankBarrel.localEulerAngles.x;
+            if (BarrelAngle > 180)
+                BarrelAngle = -(360 - BarrelAngle);
+            if (BarrelAngle > MaxBarrelRotation)
+                TankBarrel.localEulerAngles = new Vector3(MaxBarrelRotation - 0.01f, .0f, .0f);
+            if (BarrelAngle < MinBarrelRotation)
+                TankBarrel.localEulerAngles = new Vector3(MinBarrelRotation + 0.01f, .0f, .0f);
+        }
     }
 }
