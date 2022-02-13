@@ -14,7 +14,7 @@ DWORD WINAPI DispathServer(LPVOID pPrm)
 			{
 				if (&Work > 0)
 				{
-					Contact *client = NULL;
+					Contact* client = NULL;
 					int libuf = 1;
 					char CallBuf[50] = "", SendError[50] = "ErrorInquiry";
 					EnterCriticalSection(&scListContact);
@@ -51,8 +51,9 @@ DWORD WINAPI DispathServer(LPVOID pPrm)
 							{
 								for (int i = 0; i < vList.size(); i++)
 								{
-									GetModuleFileName(vList[i], dllName, 256);
-									if (strstr(dllName, CallBuf) != NULL)
+
+									//if (strstr(dllName, CallBuf) != NULL)
+									if (GetModuleFileName(vList[i], dllName, 256) != NULL)
 									{
 										dllFunc = i;
 										Check = true;
@@ -78,7 +79,7 @@ DWORD WINAPI DispathServer(LPVOID pPrm)
 								if ((libuf = send(client->s, CallBuf, sizeof(CallBuf), NULL)) == SOCKET_ERROR)
 									throw SetErrorMsgText("Send:", WSAGetLastError());
 								//client->hthread = ts1(CallBuf, client);
-								HANDLE (*func)(char*, LPVOID);
+								HANDLE(*func)(char*, LPVOID);
 								func = (HANDLE(*)(char*, LPVOID))vArray[dllFunc];
 								client->hthread = func(CallBuf, client);
 							}

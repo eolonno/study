@@ -1,19 +1,24 @@
 #pragma once
 #include "Global.h"
 
+template <typename typed, size_t n> int lenght(typed(&a)[n])
+{
+	int counter = 0;
+	for (size_t q = 0; q < n; ++q)
+		counter++;
+	return counter;
+}
+
 DWORD WINAPI RandServer(LPVOID lParam)
 {
 	// Код возврата
 	DWORD rc = 0;
-	Contact *client = (Contact*)lParam;
+	Contact* client = (Contact*)lParam;
 	// Ставим в очередь сообщение о старте обслуживания
 	QueueUserAPC(ASStartMessage, client->hAcceptServer, (DWORD)client);
 	try
 	{
-		//// Меняем режим сокета на блокирующий режим
-		//u_long nonblk = 0;
-		//if(SOCKET_ERROR == ioctlsocket(client->s, FIONBIO, &nonblk))
-		//	SetErrorMsgText("Ioctlsocket:",WSAGetLastError());
+		char* numbers = "1234567890";
 		// Метка старта обслуживания клиента	
 		client->sthread = Contact::WORK;
 		int  bytes = 1;
@@ -32,13 +37,30 @@ DWORD WINAPI RandServer(LPVOID lParam)
 			}
 			else
 			{
-				if (strcmp(ibuf, "Rand") == 0)
+				//if (strcmp(ibuf, "Rand") == 0)
+				if (ibuf[0] != '0')
 				{
 					// Проверяем метку срабатывания таймера
 					if (client->TimerOff != false)
 					{
 						break;
 					}
+					/*int i = 0,
+						j = 0,
+						count = 0;
+					while (numbers[i] != '\0')
+					{
+						while (ibuf[j] != '\0')
+						{
+							if (numbers[i] != ibuf[j++])
+								count++;
+						}
+						i++;
+					}
+
+					if (count != lenght(ibuf))
+						break;*/
+
 					srand(time(NULL));
 					int RandNumber = rand();
 					sprintf(ibuf, "%s: %d", Rand, RandNumber);
@@ -46,12 +68,10 @@ DWORD WINAPI RandServer(LPVOID lParam)
 					// Отправляем обратно
 					if ((send(client->s, ibuf, sizeof(ibuf), NULL)) == SOCKET_ERROR)
 						throw  SetErrorMsgText("Send:", WSAGetLastError());
-
 				}
 				else break;
 			}
 		}
-
 
 		if (client->TimerOff == false)
 		{

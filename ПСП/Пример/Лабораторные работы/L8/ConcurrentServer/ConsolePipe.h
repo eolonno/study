@@ -38,7 +38,7 @@ DWORD WINAPI ConsolePipe(LPVOID pPrm)
 
 		//создание именованного канала
 		char rnpname[50];
-		strcpy(rnpname, "\\\\.\\pipe\\");  //301fit
+		strcpy(rnpname, "\\\\.\\pipe\\");
 		strcat(rnpname, npname);
 		if ((hPipe = CreateNamedPipe(rnpname,
 			PIPE_ACCESS_DUPLEX,           //дуплексный канал 
@@ -145,7 +145,7 @@ DWORD WINAPI ConsolePipe(LPVOID pPrm)
 		}
 		DisconnectNamedPipe(hPipe);
 		CloseHandle(hPipe);
-		cout << "ConsolePipe stoped;\n" << endl;
+		cout << "ConsolePipe stopped;\n" << endl;
 	}
 	catch (string ErrorPipeText)
 	{
