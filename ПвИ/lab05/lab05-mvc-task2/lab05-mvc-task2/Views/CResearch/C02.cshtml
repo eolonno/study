@@ -1,0 +1,27 @@
+﻿@using System.Collections.Specialized
+@{
+    ViewBag.Title = "C02";
+    HttpResponseBase rs = ViewBag.Response;
+    HttpRequestBase rq = ViewBag.Request;
+}
+
+<h2>C02</h2>
+
+<h3>Статус ответа: @rs.Status</h3>
+<h3>Заголовки:</h3>
+<p>
+    @for (int i = 0; i < rs.Headers.Count; i++)
+    {
+        <br /> @rs.Headers.GetKey(i)
+        <span> = </span>
+        @rs.Headers.Get(rs.Headers.GetKey(i))
+    }
+</p>
+<h3>Тело:</h3>
+<p>
+    @using (var reader = new StreamReader(rq.InputStream))
+    {
+        var body = reader.ReadToEnd();
+        @body
+    }
+</p>

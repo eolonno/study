@@ -76,3 +76,5 @@ begin
   return_10@oracle2(y);
   dbms_output.put_line(y);
 end;
+
+lock table AAA in share mode;

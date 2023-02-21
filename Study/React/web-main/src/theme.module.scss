@@ -1,0 +1,17 @@
+$primary-main: #63a197;
+$primary-light: lighten($primary-main, 5%);
+$primary-dark: darken($primary-main, 5%);
+
+$secondary-main: #5d6c57;
+$secondary-light: lighten($secondary-main, 5%);
+$secondary-dark: darken($secondary-main, 5%);
+
+:export {
+    primaryMain: $primary-main;
+    primaryLight: $primary-light;
+    primaryDark: $primary-dark;
+
+    secondaryMain: $secondary-main;
+    secondaryLight: $secondary-light;
+    secondaryDark: $secondary-dark;
+}

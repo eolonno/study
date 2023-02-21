@@ -1,0 +1,34 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+
+namespace WebApplication.App_Code
+{
+    public class PutHandler : IHttpHandler
+    {
+        public void ProcessRequest(HttpContext context)
+        {
+            HttpRequest request = context.Request;
+            HttpResponse response = context.Response;
+            string ParmA = request.Params["ParmA"];
+            string ParmB = request.Params["ParmB"];
+
+            // http://localhost:60707/d.ayv?ParmA=2&ParmB=9 postman
+            if (ParmA != null && ParmB != null)
+            {
+                context.Response.Write($"Задание 3  - PUT http ayv: parmA={ParmA}, parmB={ParmB}");
+            }
+            else
+            {
+                response.Write("PUT Handler");
+            }
+
+        }
+
+        public bool IsReusable
+        {
+            get { return false; }
+        }
+    }
+}

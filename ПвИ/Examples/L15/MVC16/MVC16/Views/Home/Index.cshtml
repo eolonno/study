@@ -1,0 +1,32 @@
+﻿@model MVC16.Models.Video
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using (Html.BeginForm("Index", "Home", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    <input type="file" name="file" />
+    <input type="submit" value="OK" />
+
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <meta name="viewport" content="width=device-width" />
+        <title>Index/Video</title>
+    </head>
+    <body>
+        <div>
+            <h1>@Model.NameVideo</h1>
+            <video id="video" controls autoplay width="480" height="360">
+                <source src='@Url.Action("GetFile")' />
+            </video>
+
+
+            <p>@Url.Action("GetFile")</p>
+        </div>
+    </body>
+
+</html>
+}
+

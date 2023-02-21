@@ -1,0 +1,65 @@
+﻿@model List<MVC15.Models.PhoneCatalog>
+@using MVC15.Models
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <link rel="stylesheet" href="~/Content/bootstrap.min.css">
+    <script src="~/Scripts/jquery-1.9.1.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <title>Browse</title>
+</head>
+<body>
+    <div>
+        @Html.ActionLink("Add New Phone", "Add", "Phone")
+
+        <table class="table">
+            <thead>
+                <tr class="header">
+                    <th>Surname</th>
+                    <th>Firstname</th>
+                    <th>Middlename</th>
+                    <th>Birthday</th>
+                    <th>Phone</th>
+                    <th colspan="2">Functions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null)
+                {
+                    if (Model.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="6">
+                                <center>
+                                    Empty
+                                </center>
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (PhoneCatalog phone in Model)
+                        {
+                            <tr>
+                                <td>@phone.Surname</td>
+                                <td>@phone.Firstname</td>
+                                <td>@phone.Middlename</td>
+                                <td>@phone.Birthday</td>
+                                <td>@phone.Phone</td>
+                                <td>@Html.ActionLink("Update", "Update", new { id = phone.PhoneCatalogId }, new { @class = "btn btn-primary" })</td>
+                                <td>@Html.ActionLink("Delete", "Delete", new { id = phone.PhoneCatalogId }, new { @class = "btn btn-primary" })</td>
+                            </tr>
+                        }
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

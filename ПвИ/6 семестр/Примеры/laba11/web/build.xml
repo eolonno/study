@@ -1,0 +1,24 @@
+<project name="laba11" default = "copy" >
+    <target name="init">
+        <echo message="Building  project" />
+    </target>
+    <target name="create" depends ="init">
+        <delete dir= "C:\Program Files\Apache Software Foundation\Tomcat 10.0\webapps\laba11\" />
+        <mkdir dir= "C:\Program Files\Apache Software Foundation\Tomcat 10.0\webapps\laba11\" />
+        <mkdir dir= "C:\Program Files\Apache Software Foundation\Tomcat 10.0\webapps\laba11\WEB-INF" />
+        <mkdir dir= "C:\Program Files\Apache Software Foundation\Tomcat 10.0\webapps\laba11\images" />
+    </target>
+    <target name="copy" depends ="create">
+        <copy file= "d:\Учёба\3 курс\2 сем\Программирование в Internet\laba11\web\WEB-INF\web.xml"
+              todir="C:\Program Files\Apache Software Foundation\Tomcat 10.0\webapps\laba11\WEB-INF\" />
+        <copy file= "d:\Учёба\3 курс\2 сем\Программирование в Internet\laba11\SimpleApp\index.html"
+              todir="C:\Program Files\Apache Software Foundation\Tomcat 10.0\webapps\laba11\" />
+        <copy file= "d:\Учёба\3 курс\2 сем\Программирование в Internet\laba11\SimpleApp\address.html"
+              todir="C:\Program Files\Apache Software Foundation\Tomcat 10.0\webapps\laba11\" />
+        <copy file= "d:\Учёба\3 курс\2 сем\Программирование в Internet\laba11\SimpleApp\education.html"
+              todir="C:\Program Files\Apache Software Foundation\Tomcat 10.0\webapps\laba11\" />
+        <copy file= "d:\Учёба\3 курс\2 сем\Программирование в Internet\laba11\SimpleApp\images\car.jpg"
+              todir="C:\Program Files\Apache Software Foundation\Tomcat 10.0\webapps\laba11\images\" />
+
+    </target>
+</project>

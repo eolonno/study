@@ -1,0 +1,48 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = null;
+}
+    <div>
+        <table>
+            <tr>
+                <td><form method="get" action="~/Dict/Add"><input type="submit" value="Add" /></form></td>
+                <td><form method="get" action="~/Dict/Update"><input type="hidden" id="UpdSelectedItem" name="UpdSelectedItem" value="" /><input type="submit" value="Update" /></form></td>
+                <td><form method="get" action="~/Dict/Delete"><input type="submit" value="Delete" /> <input type="hidden" id="delSelectedItem" name="delSelectedItem" value="" /></form></td>
+            </tr>
+        </table>
+        <table border="1">
+            <thead>
+            <tr>
+                <td>Select</td>
+                <td>Name</td>
+                <td>Phone</td>
+            </tr>
+            </thead>
+            @foreach (var item in ViewBag.PhoneBooks)
+            {
+                <tr>
+                    <td><input type="radio" name="a" id="@item.Id" onchange="change()" /></td>
+                    <td>@item.Surname</td>
+                    <td>@item.TelephoneNumber</td>
+                </tr>
+            }
+        </table>
+        <script>
+            function change() {
+                const elem = document.getElementsByName('a');
+                const update = document.getElementsByName('UpdSelectedItem');
+                const del = document.getElementsByName('delSelectedItem');
+                elem.forEach(item => {
+                    if (item.checked) {
+                        update[0].value = String(item.id)
+                        del[0].value = String(item.id)
+                    }
+                })
+            }
+        </script>
+    </div>
+
+
+
+

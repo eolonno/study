@@ -1,0 +1,166 @@
+package nrv.bstu.lab43;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.ListView;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+
+import static nrv.bstu.lab43.MainActivity.cursor;
+
+public class FirstActivity extends AppCompatActivity {
+
+    DBHelper dbHelper;
+
+
+    static  ArrayAdapter arrayAdapter;
+
+    //SQLiteDatabase database1 = dbHelper.getReadableDatabase();
+
+  //  static ArrayAdapter arrayAdapter;
+  static ArrayList<String> phone = new ArrayList<>();
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_first);
+
+
+
+       // final SQLiteDatabase database = dbHelper.getWritableDatabase();
+
+
+
+        ListView listView = (ListView) findViewById(R.id.listView);
+
+
+        final ArrayAdapter<String> adapter;
+        adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, phone);
+
+        listView.setAdapter(adapter);
+
+        //Button Add = (Button)findViewById(R.id.Hui);
+
+        Button FirstAdd = (Button)findViewById(R.id.FirstAdd);
+
+        //Button Update = (Button) findViewById(R.id.UpdateLV);
+
+        SharedPreferences sharedPreferences = getApplicationContext().getSharedPreferences("nrv.bstu.lab43", Context.MODE_PRIVATE);
+
+
+
+        HashSet<String> set = (HashSet<String>)sharedPreferences.getStringSet(DBHelper.KEY_ID , null);
+
+        if (set == null) {
+
+            if(phone != null) {
+                phone.clear();
+                phone.add("id= " + DBHelper.KEY_ID);
+
+            }
+            }
+        else {
+            phone = new ArrayList(set);
+
+        }
+
+        arrayAdapter = new ArrayAdapter(this, android.R.layout.simple_list_item_1, phone);
+
+        listView.setAdapter(arrayAdapter);
+
+        listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
+                Intent intent = new Intent(getApplicationContext(),MainActivity.class);
+                intent.putExtra("ID", i );
+                startActivity(intent);
+                //Intent intent = new Intent();
+            }
+        });
+
+        FirstAdd.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(getApplicationContext(), MainActivity.class);
+
+                startActivity(intent);
+            }
+        });
+
+       // Add.setOnClickListener(new View.OnClickListener() {
+       //     @Override
+       //     public void onClick(View view) {
+//
+//
+       //         Intent intent = new Intent(getApplicationContext(), MainActivity.class);
+//
+       //         startActivity(intent);
+       //     }
+       // });
+////
+//
+       // Update.setOnClickListener(new View.OnClickListener() {
+       //     @Override
+       //     public void onClick(View view) {
+//
+//
+//
+       //         // cursor = database.query(DBHelper.TABLE_CONTACTS, null, null, null, null, null, null);
+       //         //    if (cursor.moveToFirst()) {
+       //         //        do{
+       //         //        int idIndex = cursor.getColumnIndex(DBHelper.KEY_ID);
+       //         //        phone.add(cursor.getInt(idIndex), "id = " + cursor.getInt(idIndex));
+       //         //        adapter.notifyDataSetChanged();
+       //         //    }
+       //         //    while (cursor.moveToNext()) ;
+       //         //} else
+       //         // Log.d("mLog","0 rows");
+//
+       //         //      cursor.close();
+       //          }
+       //          });
+//
+
+                //Cursor cursor = database.query(DBHelper.TABLE_CONTACTS, null, null, null, null, null, null);
+
+                //if (cursor.moveToFirst()) {
+                //    int idIndex = cursor.getColumnIndex(DBHelper.KEY_ID);
+                //   // int nameIndex = cursor.getColumnIndex(DBHelper.KEY_NAME);
+//
+                //    do {
+                // phone.add("ID = " + cursor.getInt(idIndex));
+                //        arrayAdapter = new ArrayAdapter(this, android.R.layout.simple_list_item_1, phone);
+//
+                //        listView.setAdapter(arrayAdapter);
+                //      //  FirstActivity.arrayAdapter.notifyDataSetChanged();
+                //       //
+                //    } while (cursor.moveToNext());
+                //} else
+                //    phone.add("0 rows");
+//
+                //cursor.close();
+
+                // ListView listView = (ListView) findViewById(R.id.listView);
+
+                //phone.add("");
+
+                //arrayAdapter = new ArrayAdapter(this, android.R.layout.simple_list_item_1, phone);
+
+                //listView.setAdapter(arrayAdapter);
+
+                //phone.add("ID = " + cursor.getInt(idIndex));
+                //arrayAdapter.notifyDataSetChanged();
+
+            }
+        }
+

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app  xmlns="http://java.sun.com/xml/ns/javaee"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://java.sun.com/xml/ns/javaee
+      http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd"      
+      version="2.5">
+<display-name>L17</display-name>
+
+
+<servlet>          
+	<servlet-name>Ccc1</servlet-name>          
+	<servlet-class>Ccc1</servlet-class>   
+</servlet> 
+<servlet-mapping>        
+	<servlet-name>Ccc1</servlet-name>       
+	<url-pattern>/Ccc1</url-pattern>   
+</servlet-mapping>
+<servlet>          
+	<servlet-name>Ccc2</servlet-name>          
+	<servlet-class>Ccc2</servlet-class>   
+</servlet> 
+<servlet-mapping>        
+	<servlet-name>Ccc2</servlet-name>       
+	<url-pattern>/Ccc2</url-pattern>   
+</servlet-mapping>
+<welcome-file-list>
+	<welcome-file>index.html</welcome-file>
+</welcome-file-list>
+
+</web-app>

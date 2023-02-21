@@ -1,0 +1,82 @@
+version: "1.0"
+services:
+  api:
+    container_name: course-work-backend
+    restart: always
+    build:
+      context: PII.CourseWork.Backend
+      dockerfile: WebAPI/Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Development"
+      ASPNETCORE_URLS: "https://+:443;http://+:80"
+      ASPNETCORE_HTTPS_PORT: 80
+      DOTNET_USE_POLLING_FILE_WATCHER: 1
+      ASPNETCORE_LOGGING__CONSOLE__DISABLECOLORS: false
+      DOTNET_RUNNING_IN_CONTAINER: true
+      NUGET_PACKAGES: /root/.nuget/fallbackpackages
+      NUGET_FALLBACK_PACKAGES: /root/.nuget/fallbackpackages;/root/.nuget/fallbackpackages2
+      PATH: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    ports:
+      - "44354:80"
+      - "44355:443"
+    volumes:
+      - type: bind
+        source: C:\Users\yahor\AppData\Roaming\ASP.NET\Https
+        target: /root/.aspnet/https
+      - type: bind
+        source: C:\Users\yahor\AppData\Roaming\Microsoft\UserSecrets
+        target: /root/.microsoft/usersecrets
+      - type: bind
+        source: C:\Users\yahor\.nuget\packages\
+        target: //root/nuget/fallbackpackages
+      - type: bind
+        source: D:\SOFT\Visual Studio\Shared\NuGetPackages
+        target: /root/nuget/fallbackpackages2
+      - api_static:/app/wwwroot/images
+    depends_on: 
+      - database
+
+  database:
+      container_name: sql-server-db
+      restart: always
+      build: 
+        context: PII.CourseWork.Database
+        dockerfile: Dockerfile
+      volumes:
+        - mssql_data:/var/opt/mssql/data
+        - mssql_log:/var/opt/mssql/log
+        - mssql_backup:/var/opt/mssql/backup
+      ports:
+        - target: 1433
+          host_ip: localhost
+          published: 1433
+          protocol: tcp
+          mode: host
+        - "1443:1443"
+      environment:
+        SA_PASSWORD: CHANGE_ME
+        ACCEPT_EULA: Y
+        MSSQL_PID: Express
+        PATH: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+        MSSQL_RPC_PORT: 135
+        MSSQL_DATA_DIR: /var/opt/mssql/data
+        MSSQL_LOG_DIR: /var/opt/mssql/log
+        MSSQL_BACKUP_DIR: /var/opt/mssql/backup
+ 
+  client:
+    container_name: course-work-frontend
+    restart: always
+    build: PII.CourseWork.Frontend
+    volumes:
+      - node_modules:/var/opt/node_modules
+    ports:
+      - "4200:4200"
+    depends_on:
+      - api
+
+volumes:
+  mssql_data:
+  mssql_log:
+  mssql_backup:
+  node_modules:
+  api_static:

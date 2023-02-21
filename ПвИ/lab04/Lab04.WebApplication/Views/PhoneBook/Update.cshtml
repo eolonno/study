@@ -1,0 +1,20 @@
+﻿
+@{
+    ViewBag.Title = "Update";
+    Layout = null;
+}
+@foreach (var item in ViewBag.PhoneBooks)
+{
+    if (item.Id == Guid.Parse(ViewBag.Id))
+    {
+        <form method="post" action="~/PhoneBook/UpdateSave">
+            <input type="hidden" id="id" name="id" value="@ViewBag.Id"/>
+            <input type="text" id="firstName" name="firstName" value="@item.FirstName" />
+            <input type="text" id="phoneNumber" name="phoneNumber" value="@item.PhoneNumber" />
+            <input type="submit" value="Save" />
+        </form>
+    }
+}
+
+
+

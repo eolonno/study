@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/recipe_card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="10dp"
+    android:layout_marginLeft="10dp"
+    android:layout_marginTop="10dp"
+    android:layout_marginEnd="10dp"
+    android:layout_marginRight="10dp"
+    app:cardBackgroundColor="#f5f5f5"
+    app:cardCornerRadius="5dp"
+    app:cardElevation="5dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="402dp"
+        android:layout_height="wrap_content">
+
+        <ImageView
+            android:id="@+id/iv_card_recipe"
+            android:layout_width="175dp"
+            android:layout_height="124dp"
+            android:adjustViewBounds="true"
+            android:contentDescription="@string/str_card_iv_recipe"
+            android:scaleType="centerCrop"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/tv_recipe_name"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:srcCompat="@tools:sample/avatars" />
+
+        <TextView
+            android:id="@+id/tv_recipe_name"
+            android:layout_width="208dp"
+            android:layout_height="37dp"
+            android:layout_marginTop="28dp"
+            android:fontFamily="sans-serif-black"
+            android:textColor="#262626"
+            android:textAllCaps="true"
+            android:textSize="29sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/iv_card_recipe"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Stone" />
+
+
+        <Button
+            android:id="@+id/btn_recipe_detail"
+            android:layout_width="159dp"
+            android:layout_height="41dp"
+            android:text="@string/str_learn_more"
+            app:backgroundTint="@color/yellow"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.392"
+            app:layout_constraintStart_toEndOf="@+id/iv_card_recipe"
+            app:layout_constraintTop_toBottomOf="@+id/tv_recipe_name" />
+
+        <ImageButton
+            android:id="@+id/btn_delete"
+            android:layout_width="25dp"
+            android:layout_height="25dp"
+            android:layout_marginEnd="40dp"
+            android:layout_marginRight="40dp"
+            android:background="@drawable/ic_cancel"
+            app:layout_constraintBottom_toTopOf="@+id/tv_recipe_name"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="1.0" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.cardview.widget.CardView>

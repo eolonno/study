@@ -1,0 +1,46 @@
+﻿@*model PhonesLibSql.Contact*@
+    @model PhonesLib.Contact
+
+    @using Phones.Helpers;
+
+    @{
+        ViewBag.Title = "Add";
+    }
+
+    <h2>Add</h2>
+
+    @using (Html.BeginForm("AddSave", "Dict", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+
+        <div>
+            <h4>Add contact</h4>
+            <hr />
+            <div class="form-group">
+                @Html.LabelFor(model => model.Surname, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.HelperSurname(null)
+                    @*@Html.EditorFor(model => model.Surname, new { htmlAttributes = new { @class = "form-control" } })*@
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Phone, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.HelperPhone(null)
+                    @*@Html.EditorFor(model => model.Phone, new { htmlAttributes = new { @class = "form-control" } })*@
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="col-md-offset-2 col-md-10">
+                    @Html.HelperButton("Create")
+                </div>
+            </div>
+        </div>
+    }
+
+    <div>
+        @Html.ActionLink("Back to List", "Index")
+    </div>
+

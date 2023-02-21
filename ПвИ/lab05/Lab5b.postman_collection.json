@@ -1,0 +1,230 @@
+{
+	"info": {
+		"_postman_id": "1910de8f-706e-4429-b760-2e040228fda6",
+		"name": "Lab5b",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "22483285"
+	},
+	"item": [
+		{
+			"name": "5b. ActionFilter",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:33334/aresearch/aa",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "33334",
+					"path": [
+						"aresearch",
+						"aa"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "5b. ResultFilter",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:33334/aresearch/ar",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "33334",
+					"path": [
+						"aresearch",
+						"ar"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "5b. ExceptionFilter",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:33334/aresearch/ae",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "33334",
+					"path": [
+						"aresearch",
+						"ae"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "5b. {n:int}/{str}",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:33334/it/10/helloWorld",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "33334",
+					"path": [
+						"it",
+						"10",
+						"helloWorld"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "5b. {b:bool}/{letters:alpha}",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:33334/it/true/world",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "33334",
+					"path": [
+						"it",
+						"true",
+						"world"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "5b. {f:float}/{str:length(2,5)}",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:33334/it/12.2/hello",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "33334",
+					"path": [
+						"it",
+						"12.2",
+						"hello"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "5b. {letters:regex(^[a-zA-Z]{3,4}$)}/{n:range(100, 200)}",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:33334/it/AaaA/120",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "33334",
+					"path": [
+						"it",
+						"AaaA",
+						"120"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "5b. {mail:regex(^([\\w.-]+)@([\\w-]+)((.(\\w){2,3})+)$)}",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:33334/it/example@email.com/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "33334",
+					"path": [
+						"it",
+						"example@email.com",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "5b. Cache 5 sec",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:33334/chresearch/ad",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "33334",
+					"path": [
+						"chresearch",
+						"ad"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "5b. Cache 7 sec",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "x",
+							"value": "11",
+							"type": "text"
+						},
+						{
+							"key": "y",
+							"value": "4",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:33334/chresearch/ap",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "33334",
+					"path": [
+						"chresearch",
+						"ap"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

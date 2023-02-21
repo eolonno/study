@@ -1,0 +1,53 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap');
+
+body {
+	font-family: 'Montserrat', sans-serif;
+}
+
+.title {
+	text-align: center;
+}
+
+.fish {
+	text-align: justify;
+}
+
+.main {
+	display: flex;
+	flex-direction: column;
+}
+
+.section {
+	padding: 10px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.section-title {
+	text-align: center;
+}
+
+.wrap {
+	display: flex;
+	flex-direction: column;
+}
+
+.wrapper {
+	width: 100%;
+	display: flex;
+	justify-content: space-around;
+}
+
+.handler {
+	display: flex;
+	padding: 10px 0;
+}
+
+@media screen and (max-width: 800px) {
+	.wrapper {
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+	}
+}

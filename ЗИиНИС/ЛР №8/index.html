@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="stylesheet" href="normalize.css" />
+		<link rel="stylesheet" href="style.css" />
+		<title>ZI Lab8</title>
+	</head>
+	<body>
+		<h1 class="title">Исследование асимметричных шифров RSA и Эль-Гамаля</h1>
+		<main class="main">
+			<div class="section">
+				<h2 class="section-title">
+					Зависимость времени вычисления y от a, x (RSA)
+				</h2>
+				<div class="wrapper">
+					<div class="wrap">
+						<p id="pseudoRSA_a"></p>
+						<p id="pseudoRSA_x"></p>
+						<p id="pseudoRSA_n"></p>
+						<div class="handler" id="pseudoRSA_arr"></div>
+						<div class="handler" id="pseudoRSA_timeArr"></div>
+					</div>
+				</div>
+			</div>
+			<div class="section">
+				<h2 class="section-title">RSA vs El-Gamal</h2>
+				<label for="message">Сообщение</label>
+				<input
+					type="text"
+					id="message"
+					value="Anikeyenka Yahor Vyacheslavovich"
+				/>
+				<button onclick="RSAvsEG()">Старт</button>
+				<label for="length">Длина сообщения</label>
+				<input type="text" id="length" disabled />
+				<div class="wrapper">
+					<div class="wrap">
+						<h2 class="section-title">RSA</h2>
+						<label for="RSA_privKey">Приватный ключ</label>
+						<textarea id="RSA_privKey" cols="40" rows="7" disabled></textarea>
+						<label for="RSA_pubKey">Публичный ключ</label>
+						<textarea id="RSA_pubKey" cols="40" rows="5" disabled></textarea>
+						<label for="RSA_cypher">Шифр</label>
+						<textarea id="RSA_cypher" cols="40" rows="10" disabled></textarea>
+						<label for="RSA_length">Длина шифра</label>
+						<input type="text" id="RSA_length" disabled />
+						<label for="RSA_timeCypher">Время шифрования x1000</label>
+						<input type="text" id="RSA_timeCypher" disabled />
+						<label for="RSA_timeDecypher">Время расшифрования x1000</label>
+						<input type="text" id="RSA_timeDecypher" disabled />
+					</div>
+					<div class="wrap">
+						<h2 class="section-title">El-Gamal</h2>
+						<label for="EG_privKey">Приватный ключ</label>
+						<textarea id="EG_privKey" cols="40" rows="7" disabled></textarea>
+						<label for="EG_pubKey">Публичный ключ</label>
+						<textarea id="EG_pubKey" cols="40" rows="5" disabled></textarea>
+						<label for="EG_cypher">Шифр</label>
+						<textarea id="EG_cypher" cols="40" rows="10" disabled></textarea>
+						<label for="EG_length">Длина шифра</label>
+						<input type="text" id="EG_length" disabled />
+						<label for="EG_timeCypher">Время шифрования x1000</label>
+						<input type="text" id="EG_timeCypher" disabled />
+						<label for="EG_timeDecypher">Время расшифрования x1000</label>
+						<input type="text" id="EG_timeDecypher" disabled />
+					</div>
+				</div>
+			</div>
+		</main>
+		<script
+			type="text/javascript"
+			src="http://blog.ivru.net/files/jsencrypt.js"
+		></script>
+		<script src="./elgamal.js"></script>
+		<script src="./index.js"></script>
+	</body>
+</html>

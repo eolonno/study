@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+android:orientation="vertical" android:layout_width="match_parent"
+android:layout_height="match_parent"
+android:gravity="center"
+android:background="#FFF"
+    >
+
+<EditText
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:inputType="textEmailAddress"
+    android:layout_marginTop="10dp"
+    android:hint="E-mail"
+    android:id="@+id/fieldEmail" />
+
+<EditText
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:inputType="textPassword"
+    android:ems="10"
+    android:layout_marginTop="10dp"
+    android:id="@+id/fieldPassword"
+    android:hint="Password" />
+
+<Button
+    android:text="Register"
+    android:layout_width="100dp"
+    android:layout_height="50dp"
+    android:layout_marginTop="50dp"
+    android:textColor="#FFFF"
+    android:id="@+id/regButton"
+    android:background="@color/colorAccent"/>
+
+
+<Button
+    android:text="Already have account?"
+    android:layout_width="200dp"
+    android:layout_height="wrap_content"
+    android:textAllCaps="false"
+    android:id="@+id/loginButton"
+    android:background="@null"
+    android:textColor="@color/colorAccent"
+    android:layout_marginBottom="10dp"
+    />
+
+
+</LinearLayout>

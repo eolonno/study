@@ -1,0 +1,32 @@
+<project name="AS_3022AYV" default = "copy" >
+
+    <target name="init">
+        <property name = "server" value = "C:\Program Files\Java\apache-tomcat-9.0.60\" />
+        <property name = "work" value = "D:\Учеба\ПвИ\ЛР №12\Lab12Work\" />
+    </target>
+
+    <target name="compile" depends ="init">
+        <delete verbose ="true">
+            <fileset dir="${work}build"/>
+        </delete>
+        <javac target="1.8"
+            srcdir = "${work}src"
+            destdir = "${work}build"
+            classpath = "${server}lib\servlet-api.jar"/>
+    </target> 
+
+    <target name="create" depends ="compile">
+        <delete dir= "${server}webapps\AS_3022AYV\" />
+        <mkdir dir= "${server}webapps\AS_3022AYV\" />
+        <mkdir dir= "${server}webapps\AS_3022AYV\WEB-INF" />
+    </target>
+
+    <target name="copy" depends ="create">
+        <copy file= "${work}web.xml" todir="C:\Program Files\Java\apache-tomcat-9.0.60\webapps\AS_3022AYV\WEB-INF\" />
+        <copy file= "${work}index.html" todir="C:\Program Files\Java\apache-tomcat-9.0.60\webapps\AS_3022AYV\" />
+        <copy todir="${server}webapps\AS_3022AYV\WEB-INF\classes">
+            <fileset dir="${work}build"/>
+        </copy>
+    </target>
+
+</project>

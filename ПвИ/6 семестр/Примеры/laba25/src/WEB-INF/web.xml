@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
+         version="4.0">
+
+    <context-param>
+        <param-name>Password</param-name>
+        <param-value>Vanya20</param-value>
+    </context-param>
+
+    <welcome-file-list>
+        <welcome-file>jsp/index.jsp</welcome-file>
+    </welcome-file-list>
+
+    <servlet>
+        <servlet-name>Authorization</servlet-name>
+        <servlet-class>servlet.Authorization</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>Authorization</servlet-name>
+        <url-pattern>/Authorization</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>Comment</servlet-name>
+        <servlet-class>servlet.Comment</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>Comment</servlet-name>
+        <url-pattern>/Comment</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>Reference</servlet-name>
+        <servlet-class>servlet.Reference</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>Reference</servlet-name>
+        <url-pattern>/Reference</url-pattern>
+    </servlet-mapping>
+
+</web-app>

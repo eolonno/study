@@ -1,0 +1,42 @@
+<project name="SimpleServlets" default = "copy" >
+
+    <target name="init">
+        <echo message="Building SimpleServlet Project" />
+        <property name="server" value="c:\Program Files\Apache Software Foundation\Tomcat 7.0\"/>
+        <property name="work" value="d:\Учёба\3 курс\2 сем\Программирование в Internet\laba13\"/>
+    </target>
+
+    <target name="compile" depends ="init">
+        <delete verbose="true">
+            <fileset dir="${work}build"/>
+        </delete>
+        <javac srcdir="${work}src"
+               destdir="${work}build" >
+            <classpath>
+                <fileset file="${server}lib\servlet-api.jar"/>
+                <fileset file="${server}lib\org.apache.commons.httpclient.jar"/>
+                <fileset file="${server}lib\org-apache-commons-codec.jar"/>
+                <fileset file="${server}lib\org-apache-commons-logging.jar"/>
+            </classpath>
+        </javac>
+    </target>
+
+    <target name="create" depends ="compile">
+        <delete dir= "${server}webapps\SimpleServlets\" />
+        <mkdir dir= "${server}webapps\SimpleServlets\" />
+        <mkdir dir= "${server}webapps\SimpleServlets\WEB-INF" />
+        <mkdir dir= "${server}webapps\SimpleServlets\html" />
+    </target>
+
+    <target name="copy" depends ="create">
+        <copy file= "${work}src\WEB-INF\web.xml"
+              todir="${server}webapps\SimpleServlets\WEB-INF\" />
+        <copy file= "${work}src\html\index.html"
+              todir="${server}webapps\SimpleServlets\html" />
+        <copy file= "${work}src\html\newIndex.html"
+              todir="${server}webapps\SimpleServlets\html" />
+        <copy todir="${server}webapps\SimpleServlets\WEB-INF\classes">
+            <fileset dir="${work}build"/>
+        </copy>
+    </target>
+</project>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
+         version="4.0">
+
+    <display-name>IntProg02</display-name>
+
+    <servlet>
+        <servlet-name>Sss</servlet-name>
+        <servlet-class>Sss</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>Sss</servlet-name>
+        <url-pattern>/GoSss</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>Ggg</servlet-name>
+        <servlet-class>Ggg</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>Ggg</servlet-name>
+        <url-pattern>/GoGgg</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>Aaa</servlet-name>
+        <servlet-class>Aaa</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>Aaa</servlet-name>
+        <url-pattern>/GoAaa</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>Sss1</servlet-name>
+        <servlet-class>Sss1</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>Sss1</servlet-name>
+        <url-pattern>/GoSss1</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>Ggg1</servlet-name>
+        <servlet-class>Ggg1</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>Ggg1</servlet-name>
+        <url-pattern>/GoGgg1</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>Aaa1</servlet-name>
+        <servlet-class>Aaa1</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>Aaa1</servlet-name>
+        <url-pattern>/GoAaa1</url-pattern>
+    </servlet-mapping>
+
+    <welcome-file-list>
+        <welcome-file>html/index.html</welcome-file>
+    </welcome-file-list>
+</web-app>

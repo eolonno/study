@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="stylesheet" href="normalize.css" />
+		<link rel="stylesheet" href="style.css" />
+		<title>ZI Lab7</title>
+	</head>
+	<body>
+		<h1 class="title">ИССЛЕДОВАНИЕ АССИМЕТРИЧНЫХ ШИФРОВ</h1>
+		<main class="main">
+			<div class="section">
+				<h2 class="section-title">Knapsack problem</h2>
+				<div class="wrapper">
+					<div class="wrap">
+						<label for="sec">Сверхвозрастающая последовательность</label>
+						<input type="text" id="sec" disabled />
+						<label for="normSec">Последовательность</label>
+						<input type="text" id="normSec" disabled />
+						<label for="N">N</label>
+						<input type="text" id="N" disabled />
+						<label for="a">a</label>
+						<input type="text" id="a" disabled />
+						<label for="a1">_a</label>
+						<input type="text" id="a1" disabled />
+						<button onclick="generateAll()">Сгенерировать</button>
+					</div>
+					<div class="wrap">
+						<label for="message">Сообщение</label>
+						<input type="text" id="message" placeholder="message" />
+						<button onclick="cypherAll()">Зашифровать</button>
+					</div>
+					<div class="wrap">
+						<label for="cypher">Шифр</label>
+						<input type="text" id="cypher" placeholder="123 321 123 213..." />
+						<button onclick="decypherAll()">Расшифровать</button>
+					</div>
+				</div>
+			</div>
+		</main>
+		<script src="./index.js"></script>
+	</body>
+</html>

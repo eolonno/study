@@ -1,0 +1,82 @@
+{
+	"info": {
+		"_postman_id": "9487c59b-f6a2-449d-ba36-cd0234e0f15a",
+		"name": "Lab5a",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "22483285"
+	},
+	"item": [
+		{
+			"name": "5a./CResearch/C01",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "BodyKey",
+							"value": "BodyValue",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:33333/CResearch/C01?Parameter=Value",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "33333",
+					"path": [
+						"CResearch",
+						"C01"
+					],
+					"query": [
+						{
+							"key": "Parameter",
+							"value": "Value"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "5a./CResearch/C02",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "Key",
+							"value": "Value",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:33333/CResearch/C02?Parameter=Value",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "33333",
+					"path": [
+						"CResearch",
+						"C02"
+					],
+					"query": [
+						{
+							"key": "Parameter",
+							"value": "Value"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

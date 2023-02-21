@@ -1,0 +1,27 @@
+<Request>
+	<RequestType>SELECT</RequestType>
+	<Select>SELECT * FROM CinemaMerchant</Select>
+</Request>
+
+<Request>
+	<RequestType>INSERT</RequestType>
+	<Table>CinemaMerchant</Table>
+	<Fields>MerchantID, MerchantName, MerchantAddress, MerchantPhone, MerchantEmail, MerchantActiveStatus</Fields>
+	<Values>SYS_GUID(), 'Merchant 1', '1 Street', '124235895', 'mail.ru', 1</Values>
+</Request>
+
+<Request>
+	<RequestType>UPDATE</RequestType>
+	<Table>CinemaMerchant</Table>
+	<Set>MerchantEmail = 'email.com'</Set>
+	<Where>MerchantEmail = 'mail.ru'</Where>
+</Request>
+
+<Response>
+	<Message>OK</Message>
+</Response>
+
+<Response>
+	<Message>Error</Message>
+	<ErrorMessage>Some error occured</ErrorMessage>
+</Response>
