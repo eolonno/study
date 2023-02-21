@@ -1,0 +1,36 @@
+<project name="lab12" default = "copy" >
+
+    <target name="init">
+        <echo message="Build lab12 Project" />
+        <property name = "server"
+                  value = "C:\Program Files\Apache Software Foundation\Tomcat 10.0\" />
+        <property name = "work"
+                  value = "d:\Учёба\3 курс\2 сем\Программирование в Internet\laba12\" />
+    </target>
+
+    <target name="compile" depends ="init">
+        <delete verbose ="true">
+            <fileset dir="${work}build"/>
+        </delete>
+        <javac srcdir    = "${work}src"
+               destdir   = "${work}build"
+               classpath = "${server}lib\servlet-api.jar"/>
+    </target>
+
+    <target name="create" depends ="compile">
+        <delete  dir= "${server}webapps\laba12\" />
+        <mkdir   dir= "${server}webapps\laba12\" />
+        <mkdir   dir= "${server}webapps\laba12\WEB-INF" />
+    </target>
+
+    <target name="copy" depends ="create">
+        <copy file= "${work}web\WEB-INF\web.xml"
+              todir="${server}webapps\laba12\web\WEB-INF\" />
+        <copy file= "${work}html\index.html"
+              todir="${server}webapps\laba12\"  />
+        <copy todir="${server}webapps\laba12\web\WEB-INF\classes">
+            <fileset dir="${work}build"/>
+        </copy>
+    </target>
+
+</project>

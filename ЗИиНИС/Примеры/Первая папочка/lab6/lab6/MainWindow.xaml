@@ -1,0 +1,19 @@
+﻿<Window x:Class="lab6.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:lab6"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="120.8" Width="381.2">
+    <Grid>
+        <Button Name="encrypt_btn" Content="Encrypt" HorizontalAlignment="Left" Margin="10,61,0,0" VerticalAlignment="Top" Width="355" Click="encrypt_btn_Click"/>
+        <Label Content="Encrypted first name" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top"/>
+        <TextBlock Name="first_name_tb"  HorizontalAlignment="Left" Margin="10,41,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Height="20" Width="115"/>
+        <Label Content="Encrypted last name" HorizontalAlignment="Left" Margin="125,10,0,0" VerticalAlignment="Top"/>
+        <TextBlock Name="last_name_tb"  HorizontalAlignment="Left" Margin="125,36,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Height="25" Width="114"/>
+        <Label Content="Encrypted patronymic" HorizontalAlignment="Left" Margin="239,10,0,0" VerticalAlignment="Top"/>
+        <TextBlock Name="patronymic_tb"  HorizontalAlignment="Left" Margin="239,36,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Height="25" Width="126"/>
+
+    </Grid>
+</Window>

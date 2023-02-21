@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".CalculatorFragment">
+
+
+
+    <EditText
+        android:id="@+id/daysField"
+        android:layout_width="256dp"
+        android:layout_height="55dp"
+        android:layout_marginLeft="150dp"
+        android:ems="10"
+        android:inputType="textPersonName"
+        android:text="0" />
+
+    <EditText
+        android:id="@+id/hoursField"
+        android:layout_width="253dp"
+        android:layout_height="61dp"
+        android:layout_marginLeft="150dp"
+        android:layout_marginTop="65dp"
+        android:ems="10"
+        android:inputType="textPersonName"
+        android:text="0" />
+
+    <EditText
+        android:id="@+id/minutesField"
+        android:layout_width="match_parent"
+        android:layout_height="65dp"
+        android:layout_marginLeft="150dp"
+        android:layout_marginTop="140dp"
+        android:ems="10"
+        android:inputType="textPersonName"
+        android:text="0" />
+
+    <TextView
+        android:id="@+id/textView2"
+        android:layout_width="147dp"
+        android:layout_height="52dp"
+        android:text="Сутки" />
+
+    <TextView
+        android:id="@+id/textView3"
+        android:layout_width="147dp"
+        android:layout_height="52dp"
+        android:layout_marginTop="65dp"
+        android:text="Часы" />
+
+    <TextView
+        android:id="@+id/textView4"
+        android:layout_width="147dp"
+        android:layout_height="52dp"
+        android:layout_marginTop="140dp"
+        android:text="Минуты" />
+</FrameLayout>

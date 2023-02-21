@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
+         version="4.0">
+    <context-param>
+        <param-name>URL1</param-name>
+        <param-value>http://localhost:48081/Lab_16/html/index.html</param-value>
+    </context-param>
+
+    <context-param>
+        <param-name>URL2</param-name>
+        <param-value>http://localhost:48081/Lab_16/Ttt?URLn=1</param-value>
+    </context-param>
+    
+    <servlet>
+        <servlet-name>Ttt</servlet-name>
+        <servlet-class>servlet.Ttt</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>Ttt</servlet-name>
+        <url-pattern>/Ttt</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>Ccc</servlet-name>
+        <servlet-class>servlet.Ccc</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>Ccc</servlet-name>
+        <url-pattern>/Ccc</url-pattern>
+    </servlet-mapping>
+    <welcome-file-list>
+        <welcome-file>jsp/Start.jsp</welcome-file>
+    </welcome-file-list>
+</web-app>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TableLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+    <TableRow>
+        <TextView android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_weight="0.5"
+            android:id="@+id/txtviewFirst"
+            android:text="Сумма"
+            >
+
+        </TextView>
+        <EditText
+            android:layout_weight="0.5"
+            android:id="@+id/etextFirst">
+
+        </EditText>
+    </TableRow>
+    <TableRow>
+        <TextView android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_weight="0.5"
+            android:id="@+id/txtviewSecond"
+            android:text="Процентная ставка"
+            >
+
+        </TextView>
+        <EditText
+            android:layout_weight="0.5"
+            android:id="@+id/etextSecond">
+
+        </EditText>
+    </TableRow>
+    <TableRow>
+        <TextView android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:id="@+id/txtviewThird"
+            android:text="Ко-во месяцев"
+            >
+
+        </TextView>
+        <EditText
+            android:layout_weight="0.5"
+            android:id="@+id/etextThird">
+
+        </EditText>
+    </TableRow>
+    <TableRow>
+        <Button
+            android:layout_weight="1.0"
+            android:id="@+id/button"
+            android:text="Рассчитать">
+
+        </Button>
+    </TableRow>
+</TableLayout>

@@ -1,0 +1,33 @@
+﻿@model MVC15.Models.PhoneCatalog
+@using MVC15.Models
+@{
+    Layout = null;
+}
+
+
+@using (@Html.BeginForm())
+{
+    @Html.Label("Surname")
+    <br />
+    @Html.EditorFor(model => model.Surname, "Surname")
+    <br />    <br />
+    @Html.Label("Firstname")
+    <br />
+    @Html.EditorFor(model => model.Firstname, "Firstname")
+    <br />    <br />
+    @Html.Label("Middlename")
+    <br />
+    @Html.EditorFor(model => model.Middlename, "Middlename")
+    <br />    <br />
+    @Html.Label("Birthday")
+    <br />
+    @Html.EditorFor(model => model.Birthday, "Birthday")
+    <br />    <br />
+    @Html.Label("Phone")
+    <br />
+    @Html.EditorFor(model => model.Phone, "Phone")
+
+    <input type="submit" value="Add New Phone" class="btn btn-primary" />
+
+}
+

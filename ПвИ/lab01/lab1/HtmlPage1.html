@@ -1,0 +1,51 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>laba1b</title>
+</head>
+<body>
+
+    <header><h1>Web Sockets</h1></header>
+    <section style="width: 300px;border: solid">
+        <div style="margin: 5px;">
+            <input id="bstart" type="button" value="Пуск" onclick="exe_start()" style="width:140px" />
+            <input id="bstop" type="button" value="Стоп" onclick="exe_stop()" style="width: 140px" />
+            <textarea id="ta" rows="20" cols="37" style="text-align: center" readonly></textarea>
+        </div>
+    </section>
+</body>
+<script type="text/javascript">
+    var ta;
+    var ws = null; //websocket
+    var bstart;
+    var bstop;
+
+    window.onload = () => {
+        ta = document.getElementById("ta");
+        bstart = document.getElementById("bstart");
+        bstop = document.getElementById("bstop");
+        bstart.disabled = false;
+        bstop.disabled = true;
+    }
+
+    function exe_start() {
+        if (ws == null) {
+            ws = new WebSocket("wss://localhost:44369/Websockets.websocket");
+            ws.onopen = () => ws.send("Соединение");
+            ws.onclose = (s) => console.log("onclose", s);
+            ws.onmessage = (evt) => ta.innerHTML += `\n${evt.data}`;
+            ws.onerror = (err) => console.log(err);
+            bstart.disabled = true;
+            bstop.disabled = false;
+        }
+    }
+
+    function exe_stop() {
+        ws.close(3001, "stopapplication");
+        ws = null;
+        bstart.disabled = false;
+        bstop.disabled = true;
+    }
+</script>
+</html>

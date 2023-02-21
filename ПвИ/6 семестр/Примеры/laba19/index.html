@@ -1,0 +1,110 @@
+<html>
+<head>
+<title>AS_i13</title>
+</head>
+<body>
+<h1>Use Static Context Attributes</h1>
+<a href="Ggg?urln=URL1&firstname=Ivan&lastname=Denisyuk">Ggg URL1</a>
+<br><br>
+<a href="Ggg?urln=URL2&firstname=Ivan&lastname=Denisyuk">Ggg URL2</a>
+<br><br>
+<a href="Ggg?urln=&firstname=Ivan&lastname=Denisyuk">Ggg without urln</a>
+<br><br>
+<a href="StaticContextParams.jsp">Call StaticContextParams.jsp</a>
+
+<h1>Use Dynamic Context Attributes</h1>
+<a href="Ccc?CBean=old">Call Ccc(GET)</a>
+<br><br>
+<form action="Ccc" method="post">
+	<table>  
+	<tr> <td> <label for = "Value1">Value1</label> </td>      
+	     <td> <input type = "text" name="Value1" size = "20"> </td> 
+	</tr>
+	<tr> <td> <label for = "Value2">Value2</label></td>        
+	     <td><input type = "text" name="Value2" size = "20"></td> 
+	</tr> 
+	<tr> <td> <label for = "Value3">Value3</label></td>        
+	     <td><input type = "text" name="Value3" size = "20"></td> 
+	</tr> 
+	</table>
+	<label>Old </label><input type = "radio" name="CBean"  value = "old" size = "20"> 
+	<label>New </label><input type = "radio" name="CBean"  value = "new" size = "20" checked="checked"> 
+	<input type = "submit" name="press"  value = "Call Ccc(POST)" size = "20"> 
+</form>
+<br><br>
+
+<h1>lab 17 <br>Use Request Attributes</h1>
+<a href="Ccc1?CBean=old">Call Ccc1(GET)</a>
+<br><br>
+<form action="Ccc1" method="post">
+	<table>  
+	<tr> <td> <label for = "Value1">Value1</label> </td>      
+	     <td> <input type = "text" name="Value1" size = "20"> </td> 
+	</tr>
+	<tr> <td> <label for = "Value2">Value2</label></td>        
+	     <td><input type = "text" name="Value2" size = "20"></td> 
+	</tr> 
+	<tr> <td> <label for = "Value3">Value3</label></td>        
+	     <td><input type = "text" name="Value3" size = "20"></td> 
+	</tr> 
+	</table>
+	<label>Old </label><input type = "radio" name="CBean"  value = "old" size = "20"> 
+	<label>New </label><input type = "radio" name="CBean"  value = "new" size = "20" checked="checked"> 
+	<input type = "submit" name="press"  value = "Call Ccc1(POST)" size = "20"> 
+</form>
+<br><br>
+
+<h1>Use Session Attributes</h1>
+<a href="Ccc2?CBean=old">Call Ccc2(GET)</a>
+<br><br>
+<form action="Ccc2" method="post">
+	<table>  
+	<tr> <td> <label for = "Value1">Value1</label> </td>      
+	     <td> <input type = "text" name="Value1" size = "20"> </td> 
+	</tr>
+	<tr> <td> <label for = "Value2">Value2</label></td>        
+	     <td><input type = "text" name="Value2" size = "20"></td> 
+	</tr> 
+	<tr> <td> <label for = "Value3">Value3</label></td>        
+	     <td><input type = "text" name="Value3" size = "20"></td> 
+	</tr> 
+	</table>
+	<label>Old </label><input type = "radio" name="CBean"  value = "old" size = "20"> 
+	<label>New </label><input type = "radio" name="CBean"  value = "new" size = "20" checked="checked"> 
+	<input type = "submit" name="press"  value = "Call Ccc1(POST)" size = "20"> 
+</form>
+<br><br>
+
+<h1>lab 18 <br> Use Headers and Parameters</h1>
+<br><br>
+<form action="Aaa" method="post">
+	<input type = "submit" name="press"  value = "Call Aaa(POST)" size = "20"> 
+</form>
+<br><br>
+<h1>lab 19 <br> Using Filters</h1>
+<a href="Ccc3?CBean=old">Call Ccc3(GET)</a>
+<br><br>
+<form action="Ccc3" method="post">
+	<table>  
+	<tr> <td> <label for = "Value1">Value1</label> </td>      
+	     <td> <input type = "text" name="Value1" size = "20"> </td> 
+	</tr>
+	<tr> <td> <label for = "Value2">Value2</label></td>        
+	     <td><input type = "text" name="Value2" size = "20"></td> 
+	</tr> 
+	<tr> <td> <label for = "Value3">Value3</label></td>        
+	     <td><input type = "text" name="Value3" size = "20"></td> 
+	</tr> 
+	</table>
+	<label>Old </label><input type = "radio" name="CBean"  value = "old" size = "20"> 
+	<label>New </label><input type = "radio" name="CBean"  value = "new" size = "20" checked="checked"> 
+	<input type = "submit" name="press"  value = "Call Ccc1(POST)" size = "20"> 
+</form>
+<br><br>
+<a href="Ccc4.jsp">Call Ccc4.jsp(access block by filter 2)</a>
+<br><br>
+<a href="Ccc5?CBean=old">Call Ccc5(GET; FilterChain)</a>
+<br><br>
+
+</body>
+</html>

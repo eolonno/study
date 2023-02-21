@@ -1,0 +1,47 @@
+<html>
+<head>
+	<title>lab17</title>
+</head>
+<body>
+<hr>
+<h4>test request attr</h4>
+<a href="Ccc1?CBean=old">Ccc1</a>
+<br><br>
+<form action="Ccc1" method="post">
+	<table>
+		<tr> <td> <label for = "Value1">Value1</label> </td>
+			<td> <input type = "text" name="Value1" size = "20"> </td>
+			<td> <label for = "Value2">Value2</label></td>
+			<td><input type = "text" name="Value2" size = "20"></td>
+			<td> <label for = "Value3">Value3</label></td>
+			<td><input type = "text" name="Value3" size = "20"></td>
+		</tr>
+	</table>
+	<label>Old </label><input type = "radio" name="CBean"  value = "old" size = "20">
+	<label>New </label><input type = "radio" name="CBean"  value = "new" size = "20" checked="checked"> <br><br>
+	<input type = "submit" name="press"  value = "Ccc1 post" size = "20">
+</form>
+<br><br>
+<hr>
+<h4>test session attr</h4>
+<a href="Ccc2?CBean=old">Ccc2</a>
+<br><br>
+<form action="Ccc2" method="post">
+	<table>
+		<tr> <td> <label for = "Value1">Value1</label> </td>
+			<td> <input type = "text" name="Value1" size = "20"> </td>
+			<td> <label for = "Value3">Value3</label></td>
+			<td><input type = "text" name="Value3" size = "20"></td>
+			<td> <label for = "Value2">Value2</label></td>
+			<td><input type = "text" name="Value2" size = "20"></td>
+		</tr>
+	</table>
+	<label>Old </label><input type = "radio" name="CBean"  value = "old" size = "20">
+	<label>New </label><input type = "radio" name="CBean"  value = "new" size = "20" checked="checked"> <br><br>
+	<input type = "submit" name="press"  value = "Call Ccc2 post" size = "20">
+</form>
+<br><br>
+
+<hr>
+</body>
+</html>

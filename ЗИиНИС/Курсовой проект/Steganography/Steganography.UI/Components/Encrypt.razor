@@ -1,0 +1,50 @@
+﻿@page "/encrypt"
+@using Steganography.Logic
+@using Steganography.Logic.Models
+@using Steganography.UI.Models
+@using Microsoft.Extensions.Configuration
+@inject IConfiguration configuration
+
+<PageTitle>Encrypt</PageTitle>
+
+<h3>Encrypt</h3>
+
+<InputFile OnChange="@LoadFile" />
+<EditForm Model="model" OnSubmit="EncryptImage">
+	<InputText @bind-Value="model.Value"></InputText>
+	<InputTextArea @bind-Value="model.Key"></InputTextArea>
+	<button type="submit">Submit</button>
+</EditForm>
+
+@if (!string.IsNullOrWhiteSpace(model.FilePath))
+{
+	<img src="@CopyImageFromStorageToImages()" />
+}
+
+@code
+{
+	private readonly EncryptionProvider provider = new();
+	private readonly EncryptionModel model = new();
+
+	private async void LoadFile(InputFileChangeEventArgs e)
+	{
+		Console.WriteLine(configuration["Storage"]);
+		model.FilePath = configuration["Storage"] + e.File.Name;
+		await using FileStream fs = new(model.FilePath, FileMode.OpenOrCreate);
+		await e.File.OpenReadStream().CopyToAsync(fs);
+	}
+
+	private void EncryptImage()
+	{
+		model.Key = provider.Encrypt(new EncryptionKey(model.Value, model.FilePath)).key;
+	}
+
+	private string CopyImageFromStorageToImages()
+	{
+		var newFileName = Helper.RandomString(10);
+		var newFilePath = configuration["Images"] + newFileName + ".png";
+		File.Copy(model.FilePath, newFilePath);
+
+		return "images\\" + newFileName + ".png";
+	}
+}

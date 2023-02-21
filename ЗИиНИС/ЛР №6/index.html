@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="stylesheet" href="normalize.css" />
+		<link rel="stylesheet" href="style.css" />
+		<title>ZI Lab6</title>
+	</head>
+	<body>
+		<h1 class="title">ИССЛЕДОВАНИЕ ПОТОЧНЫХ ШИФРОВ</h1>
+		<main class="main">
+			<div class="section">
+				<h2 class="section-title">
+					Линейный конгруэнтный генератор (а = 421, с = 1663, n = 7875)
+				</h2>
+				<div class="wrapper">
+					<div class="wrap">
+						<label for="lcgCount">Количество элементов ПСП</label>
+						<input type="number" id="lcgCount" placeholder="50" />
+					</div>
+					<div class="wrap">
+						<label for="lcgStart">Начальное значение ПСП</label>
+						<input type="number" id="lcgStart" placeholder="1" />
+					</div>
+					<div class="wrap">
+						<label for="lcgCypher">Последовательность</label>
+						<textarea
+							disabled
+							id="lcgCypher"
+							rows="15"
+							cols="30"
+							placeholder="156, 254, 238, 69, 129, 29, 125, 213, 44, 254, 73, 198..."
+						></textarea>
+					</div>
+				</div>
+			</div>
+			<div class="section">
+				<h2 class="section-title">RC4 (123, 125, 41, 84, 203)</h2>
+				<div class="wrapper">
+					<div class="wrap">
+						<label for="rc4Message">Сообщение</label>
+						<input type="text" id="rc4Message" placeholder="message" />
+					</div>
+					<div class="wrap">
+						<label for="rc4Cypher">Последовательность</label>
+						<textarea
+							disabled
+							id="rc4Cypher"
+							rows="15"
+							cols="30"
+							placeholder="156, 254, 238, 69, 129, 29, 125, 213, 44, 254, 73, 198..."
+						></textarea>
+					</div>
+				</div>
+			</div>
+		</main>
+		<script>
+			function LCG(count, x1 = 1, a = 421, c = 1663, n = 7875) {
+				let x = [];
+				x.push(x1);
+
+				for (let i = 1; i < count; i++) {
+					x[i] = (a * x[i - 1] + c) % n;
+				}
+
+				return x;
+			}
+			function RC4(str, key = [123, 125, 41, 84, 203]) {
+				var s = [],
+					j = 0,
+					x,
+					res = [];
+				for (var i = 0; i < 256; i++) {
+					s[i] = i;
+				}
+				for (i = 0; i < 256; i++) {
+					j = (j + s[i] + key[i % key.length]) % 256;
+					x = s[i];
+					s[i] = s[j];
+					s[j] = x;
+				}
+				i = 0;
+				j = 0;
+				for (var y = 0; y < str.length; y++) {
+					i = (i + 1) % 256;
+					j = (j + s[i]) % 256;
+					x = s[i];
+					s[i] = s[j];
+					s[j] = x;
+					res.push(str.charCodeAt(y) ^ s[(s[i] + s[j]) % 256]);
+				}
+				return res;
+			}
+		</script>
+		<script src="./index.js"></script>
+	</body>
+</html>

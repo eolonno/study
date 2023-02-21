@@ -1,0 +1,28 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="SiteTemplate.master.cs" Inherits="lab7.SiteTemplate" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title></title>
+    <asp:ContentPlaceHolder id="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div>
+            <div style="background: gray; height: 87px; font-weight: bold; font-size: 20px; color: white; font-family: Verdana">
+                <asp:ContentPlaceHolder ID="TitleContent" runat="server">
+                    <h1 style="font-size:20px; text-align:center">My Site</h1>
+                </asp:ContentPlaceHolder>
+            </div>
+
+            <br /> <br />
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+            <br />
+            <em>Copyright © 2012.</em>
+        </div>
+    </form>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<project name="Lab_13" default = "copy" >
+    <target name="init">
+        <echo message="Building Lab_12 Project" />
+        <property name="server" value="c:\Program Files\Apache Software Foundation\Tomcat 7.0\"/>
+        <property name="work" value="d:\Учёба\3 курс\2 сем\Программирование в Internet\lab13_1\"/>
+    </target>
+
+    <target name="compile" depends ="init">
+        <delete verbose="true">
+            <fileset dir="${work}build"/>
+        </delete>
+
+        <javac srcdir="${work}src" destdir="${work}build">
+        <classpath>
+            <fileset file="${server}lib\servlet-api.jar"/>
+            <fileset file="${server}lib\commons-httpclient-3.1.jar"/>
+            <fileset file="${server}lib\commons-logging-1.2.jar"/>
+        </classpath>
+       </javac>
+    </target>
+
+    <target name="create" depends ="compile">
+        <delete dir= "${server}webapps\Lab_13\" />
+        <mkdir dir= "${server}webapps\Lab_13\" />
+        <mkdir dir= "${server}webapps\Lab_13\WEB-INF" />
+        <mkdir dir="${server}webapps\Lab_13\lib"/>
+        <mkdir dir= "${server}webapps\Lab_13\html" />
+    </target>
+
+    <target name="copy" depends ="create">
+        <copy todir="${server}\lib">
+            <fileset dir="${server}webapps\Lab_13\lib"/>
+        </copy>
+        <copy file= "${work}src\WEB-INF\web.xml"
+              todir="${server}webapps\Lab_13\WEB-INF\" />
+        <copy file= "${work}src\html\index.html"
+              todir="${server}webapps\Lab_13\html" />
+        <copy file= "${work}src\html\forward.html"
+              todir="${server}webapps\Lab_13\html" />
+        <copy todir="${server}webapps\Lab_13\WEB-INF\classes">
+            <fileset dir="${work}build"/>
+        </copy>
+    </target>
+</project>

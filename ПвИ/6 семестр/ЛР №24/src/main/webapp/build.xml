@@ -1,0 +1,60 @@
+<project name = "LB14" default = "copy" >
+
+    <target name = "init">
+        <property name="SERVER" value="C:\Program Files\Apache Tomcat 8.5\"/>
+        <property name="WORK" value="D:\University\3-2\Internet\LB24_WebDAV\LB14\src\main\webapp\"/>
+        <echo message = "Building LB14 Project" />
+    </target>
+
+    <target name = "create" depends ="init">
+        <delete dir = "${SERVER}webapps\LB14" />
+        <mkdir dir = "${SERVER}webapps\LB14" />
+        <mkdir dir = "${SERVER}webapps\LB14\WEB-INF" />
+        <mkdir dir = "${SERVER}webapps\LB14\WEB-INF\classes" />
+        <mkdir dir = "${SERVER}webapps\LB14\WEB-INF\lib" />
+    </target>
+
+    <target name = "compile" depends = "create">
+        <javac includeantruntime = "false"
+               srcdir = "D:\University\3-2\Internet\LB24_WebDAV\LB14\src\main\java"
+               destdir = "${SERVER}webapps\LB14\WEB-INF\classes">
+            <classpath>
+                <pathelement location="${SERVER}lib\servlet-api.jar"/>
+                <pathelement location="${SERVER}lib\commons-httpclient-3.1.jar"/>
+                <pathelement location="${SERVER}lib\httpclient-4.5.13.jar"/>
+                <pathelement location="${SERVER}lib\httpcore-4.4.14.jar"/>
+                <pathelement location="${SERVER}lib\commons-io-2.6.jar"/>
+                <pathelement location="${SERVER}lib\commons-logging-1.2.jar"/>
+                <pathelement location="${SERVER}lib\jsp-api.jar"/>
+                <pathelement location="${SERVER}lib\jtds-1.3.1.jar"/>
+
+            </classpath>
+        </javac>
+    </target>
+
+    <target name = "jsp" depends = "compile">
+        <javac includeantruntime = "false"
+               srcdir = "D:\University\3-2\Internet\LB24_WebDAV\LB14\src\main\java\JSP"
+               destdir = "${SERVER}webapps\LB14\WEB-INF\classes\JSP">
+            <classpath>
+                <pathelement location="${SERVER}lib\servlet-api.jar"/>
+                <pathelement location="${SERVER}lib\commons-httpclient-3.1.jar"/>
+                <pathelement location="${SERVER}lib\httpclient-4.5.13.jar"/>
+                <pathelement location="${SERVER}lib\httpcore-4.4.14.jar"/>
+                <pathelement location="${SERVER}lib\commons-io-2.6.jar"/>
+                <pathelement location="${SERVER}lib\commons-logging-1.2.jar"/>
+                <pathelement location="${SERVER}lib\jsp-api.jar"/>
+                <pathelement location="${SERVER}lib\jtds-1.3.1.jar"/>
+            </classpath>
+        </javac>
+    </target>
+
+    <target name = "copy" depends = "jsp">
+        <copy file = "${WORK}WEB-INF\web.xml"
+              todir ="${SERVER}webapps\LB14\WEB-INF" />
+
+        <copy file = "${WORK}index.jsp"
+              todir ="${SERVER}webapps\LB14" />
+    </target>
+
+</project>

@@ -1,0 +1,34 @@
+<project name="SimpleServlet" default = "copy" >
+
+    <target name="init">
+        <echo message="Building SimpleServlet Project" />
+        <property name="server" value="c:\Program Files\Apache Software Foundation\Tomcat 7.0\"/>
+        <property name="work" value="d:\Учёба\3 курс\2 сем\Программирование в Internet\SimpleServletApps\Laba12\"/>
+    </target>
+
+    <target name="compile" depends ="init">
+        <delete verbose="true">
+            <fileset dir="${work}build"/>
+        </delete>
+        <javac srcdir="${work}src"
+               destdir="${work}build"
+               classpath="${server}lib\servlet-api.jar"/>
+    </target>
+
+    <target name="create" depends ="compile">
+        <delete dir= "${server}webapps\SimpleServlet\" />
+        <mkdir dir= "${server}webapps\SimpleServlet\" />
+        <mkdir dir= "${server}webapps\SimpleServlet\WEB-INF" />
+        <mkdir dir= "${server}webapps\SimpleServlet\html" />
+    </target>
+
+    <target name="copy" depends ="create">
+        <copy file= "${work}src\WEB-INF\web.xml"
+              todir="${server}webapps\SimpleServlet\WEB-INF\" />
+        <copy file= "${work}src\html\index.html"
+              todir="${server}webapps\SimpleServlet\html" />
+        <copy todir="${server}webapps\SimpleServlet\WEB-INF\classes">
+            <fileset dir="${work}build"/>
+        </copy>
+    </target>
+</project>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<taglib xmlns="http://java.sun.com/xml/ns/javaee"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-jsptaglibrary_2_1.xsd"
+        version="2.1">
+
+    <tlib-version>1.0</tlib-version>
+    <short-name>main</short-name>
+    <uri>mainLib.tld</uri>
+    <tag>
+        <name>dossier</name>
+        <tag-class>project.l15.Dossier</tag-class>
+        <body-content>JSP</body-content>
+        <attribute>
+            <name>action</name>
+        </attribute>
+    </tag>
+    <tag>
+        <name>surname</name>
+        <tag-class>project.l15.Surname</tag-class>
+        <body-content>empty</body-content>
+        <attribute>
+            <name>value</name>
+        </attribute>
+    </tag>
+    <tag>
+        <name>lastname</name>
+        <tag-class>project.l15.Lastname</tag-class>
+        <body-content>empty</body-content>
+        <attribute>
+            <name>value</name>
+        </attribute>
+    </tag>
+    <tag>
+        <name>sex</name>
+        <tag-class>project.l15.Sex</tag-class>
+        <body-content>empty</body-content>
+    </tag>
+    <tag>
+        <name>submit</name>
+        <tag-class>project.l15.Submit</tag-class>
+        <body-content>empty</body-content>
+    </tag>
+</taglib>

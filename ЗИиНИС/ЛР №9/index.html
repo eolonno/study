@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="stylesheet" href="normalize.css" />
+		<link rel="stylesheet" href="style.css" />
+
+		<script
+			type="text/javascript"
+			src="https://www.gstatic.com/charts/loader.js"
+		></script>
+
+		<title>ZI Lab8</title>
+	</head>
+	<body>
+		<h1 class="title">Исследование криптографических хеш-функций</h1>
+		<main class="main">
+			<div class="section">
+				<h2 class="section-title">Реализация алгоритма хеширования SHA-256</h2>
+				<div class="wrapper">
+					<div class="wrap">
+						<textarea
+							id="input"
+							rows="10"
+							cols="30"
+							placeholder="Hello World!"
+						></textarea>
+					</div>
+					<div class="wrap">
+						<div class="handler">
+							<button onclick="hashOnClick()">Захешировать</button>
+						</div>
+					</div>
+					<div class="wrap">
+						<textarea
+							id="output"
+							rows="10"
+							cols="30"
+							placeholder="7f83b1657ff1fc53b92dc18148a1d65dfc2d4b1fa3d677284addd200126d9069"
+						></textarea>
+					</div>
+				</div>
+				<div class="handler">
+					<p id="time">Time x1000: 0ms</p>
+				</div>
+			</div>
+		</main>
+		<script src="script.js"></script>
+	</body>
+</html>

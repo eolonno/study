@@ -1,0 +1,49 @@
+﻿@model  MVC15.Models.PhoneCatalog
+@using MVC15.Models
+@{
+    Layout = null;
+}
+
+
+@using (@Html.BeginForm())
+{
+    <fieldset>
+        @Html.HiddenFor(model => model.PhoneCatalogId)
+        <p>
+            @Html.Label("Surname")
+            <br />
+            @Html.EditorFor(m => m.Surname, "Surname")
+        </p>
+
+        <p>
+
+            @Html.Label("Firstname")
+            <br />
+            @Html.EditorFor(m => m.Firstname, "Firstname")
+        </p>
+
+        <p>
+
+            @Html.Label("Middlename")
+            <br />
+            @Html.EditorFor(m => m.Middlename, "Middlename")
+        </p>
+
+        <p>
+
+            @Html.Label("Birthday")
+            <br />
+            @Html.EditorFor(m => m.Birthday, "Birthday")
+
+
+            @Html.Label("Phone")
+            <br />
+            @Html.EditorFor(m => m.Phone, "Phone")
+
+        </p>
+        <p>
+            <input type="submit" value="Update" class="btn btn-primary" />
+        </p>
+    </fieldset>
+}
+

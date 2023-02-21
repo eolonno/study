@@ -1,0 +1,50 @@
+<project name="Lab_17" default = "copy" >
+<target name="init">     
+	<echo message="Building Lab_17 Project" />
+	<property name = "server"
+		value = "c:\Program Files\Apache Software Foundation\Tomcat 7.0\webapps\Lab_17\" />
+	<property name = "work"
+		value = "d:\Учёба\3 курс\2 сем\Программирование в Internet\laba17\" />
+</target> 
+
+<target name="compile" depends ="init"> 
+	<delete verbose ="true">            
+		<fileset dir="${work}build"/>  
+	</delete>       
+	<javac srcdir    = "${work}src" destdir   = "${work}build">
+		<classpath>
+			<fileset dir= "${work}lib\" /> 
+		</classpath>
+	</javac>            	
+</target> 
+
+<target name="create" depends ="compile">     
+	<delete dir= "${server}" />
+	<mkdir dir= "${server}" />
+	<mkdir dir= "${server}html" />  
+	<mkdir dir= "${server}WEB-INF" />     
+	<mkdir dir= "${server}WEB-INF\classes" />     
+</target>    
+
+<target name="copy" depends ="create">     
+	<copy file= "${work}WEB-INF\web.xml"
+          todir="${server}WEB-INF" />     
+	<copy file= "${work}index.html"
+         todir="${server}" />      
+	<copy file= "${work}html\address.html"
+         todir="${server}html" />     
+	<copy file= "${work}html\education.html"
+         todir="${server}html" />     
+	
+	<copy todir="${server}WEB-INF\lib">
+		 <fileset dir="${work}lib"/> 
+	</copy>  
+	<copy todir="${server}WEB-INF\classes">
+		 <fileset dir="${work}build"/> 
+	</copy>  
+	<copy todir="${server}">
+		 <fileset dir="${work}jsp"/> 
+	</copy>  
+</target>  
+
+</project>
